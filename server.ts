@@ -2842,9 +2842,9 @@ app.get('/api/legal/texts/:id/simulate', authenticate, async (req: any, res: Res
         overrides: impact
       });
 
-      totalBefore += payBefore.net_salary;
-      totalAfter += payAfter.net_salary;
-      if (payAfter.net_salary !== payBefore.net_salary) impactedCount++;
+      totalBefore += payBefore.netAPayer;
+      totalAfter += payAfter.netAPayer;
+      if (payAfter.netAPayer !== payBefore.netAPayer) impactedCount++;
     }
 
     const avgBefore = totalBefore / (employees.length || 1);
