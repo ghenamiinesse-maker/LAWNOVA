@@ -1,0 +1,5 @@
+TABLES:
+users, sqlite_sequence, employees, custom_indemnities, absences, biometric_logs, biometric_settings, legal_texts, legal_notifications, legal_watch_settings, legal_calendar, payroll, audit_logs, rendement, missions, virements, employee_documents, employee_requests, rapports_paie, avis_virement, beneficiaires_fixes, rendements, indemnities, pointages, ordres_mission, budget_tresorerie, journal_tresorerie, notifications
+
+PAYROLL COLS:
+id, employee_id, month, year, folio, status, sb, iep, ir, izg, pra, iap, resp, log, ris, cr, custom_indemnities_total, custom_indemnities_detail, gross_salary, cnas, taxable, irg, mutuelle_ded, social_ded, absences_deduction, late_deduction, other_deductions, single_salary_allowance, family_allowance, reimbursements, net_salary, employer_cnas, absence_days, justified_absence_days, late_minutes, alerts

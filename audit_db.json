@@ -1,0 +1,520 @@
+{
+  "users": {
+    "count": 1521,
+    "columns": [
+      "id",
+      "username",
+      "password",
+      "full_name",
+      "role",
+      "department",
+      "email",
+      "is_active",
+      "created_at",
+      "last_login",
+      "failed_attempts",
+      "locked_until",
+      "first_name",
+      "last_name"
+    ]
+  },
+  "employees": {
+    "count": 1526,
+    "columns": [
+      "id",
+      "matricule",
+      "first_name",
+      "last_name",
+      "first_name_ar",
+      "last_name_ar",
+      "gender",
+      "birth_date",
+      "birth_place",
+      "nationality",
+      "service",
+      "sector",
+      "grade",
+      "category",
+      "category_subdivision",
+      "echelon",
+      "post",
+      "contract_type",
+      "contract_start",
+      "contract_end",
+      "recruitment_date",
+      "folio",
+      "indice_minimal",
+      "points_echelon",
+      "years_of_service",
+      "is_part_time",
+      "hours_worked",
+      "hours_total",
+      "elu_post",
+      "family_status",
+      "children_count",
+      "dependent_children_count",
+      "has_single_salary_allowance",
+      "iban_bank",
+      "ccp_number",
+      "bank_name",
+      "iban_ccp",
+      "email_pro",
+      "email_perso",
+      "phone",
+      "address",
+      "mutuelle",
+      "social_services",
+      "base_salary",
+      "created_at",
+      "full_name_ar",
+      "indemnities_config",
+      "job_type",
+      "is_active",
+      "marital_status",
+      "bank_account",
+      "bank_agency_code",
+      "ref_salary"
+    ]
+  },
+  "custom_indemnities": {
+    "count": 0,
+    "columns": [
+      "id",
+      "employee_id",
+      "name",
+      "code",
+      "type",
+      "value",
+      "is_active",
+      "created_at"
+    ]
+  },
+  "absences": {
+    "count": 3,
+    "columns": [
+      "id",
+      "employee_id",
+      "type",
+      "start_date",
+      "end_date",
+      "days_count",
+      "reason",
+      "document_url",
+      "manager_status",
+      "rh_status",
+      "manager_comment",
+      "rh_comment",
+      "created_at"
+    ]
+  },
+  "biometric_logs": {
+    "count": 0,
+    "columns": [
+      "id",
+      "employee_id",
+      "date",
+      "check_in",
+      "check_out",
+      "status",
+      "minutes_late",
+      "source"
+    ]
+  },
+  "biometric_settings": {
+    "count": 1,
+    "columns": [
+      "id",
+      "device_ip",
+      "device_port",
+      "protocol",
+      "api_url",
+      "api_token",
+      "sync_frequency",
+      "expected_check_in",
+      "last_sync",
+      "is_enabled"
+    ]
+  },
+  "legal_texts": {
+    "count": 2,
+    "columns": [
+      "id",
+      "title_fr",
+      "title_ar",
+      "text_number",
+      "text_type",
+      "category",
+      "ministry",
+      "publication_date",
+      "effective_date",
+      "joradp_number",
+      "joradp_page",
+      "source_url",
+      "summary_fr",
+      "summary_ar",
+      "impact",
+      "full_text",
+      "abrogates",
+      "is_important",
+      "is_auto_update",
+      "created_at"
+    ]
+  },
+  "legal_notifications": {
+    "count": 2,
+    "columns": [
+      "id",
+      "legal_text_id",
+      "target_roles",
+      "title",
+      "message",
+      "is_read",
+      "created_at"
+    ]
+  },
+  "legal_watch_settings": {
+    "count": 1,
+    "columns": [
+      "id",
+      "update_frequency",
+      "keywords",
+      "active_sources",
+      "notify_roles",
+      "preferred_lang",
+      "last_sync"
+    ]
+  },
+  "legal_calendar": {
+    "count": 0,
+    "columns": [
+      "id",
+      "title",
+      "description",
+      "due_date",
+      "category",
+      "is_recurring",
+      "recurrence",
+      "created_at"
+    ]
+  },
+  "payroll": {
+    "count": 3828,
+    "columns": [
+      "id",
+      "employee_id",
+      "month",
+      "year",
+      "folio",
+      "status",
+      "sb",
+      "iep",
+      "ir",
+      "izg",
+      "pra",
+      "iap",
+      "resp",
+      "log",
+      "ris",
+      "cr",
+      "custom_indemnities_total",
+      "custom_indemnities_detail",
+      "gross_salary",
+      "cnas",
+      "taxable",
+      "irg",
+      "mutuelle_ded",
+      "social_ded",
+      "absences_deduction",
+      "late_deduction",
+      "other_deductions",
+      "single_salary_allowance",
+      "family_allowance",
+      "reimbursements",
+      "net_salary",
+      "employer_cnas",
+      "absence_days",
+      "justified_absence_days",
+      "late_minutes",
+      "alerts"
+    ]
+  },
+  "audit_logs": {
+    "count": 351,
+    "columns": [
+      "id",
+      "user_id",
+      "action",
+      "target",
+      "timestamp"
+    ]
+  },
+  "rendement": {
+    "count": 362,
+    "columns": [
+      "id",
+      "employee_id",
+      "trimestre",
+      "annee",
+      "folio",
+      "absences_mois1",
+      "absences_mois2",
+      "absences_mois3",
+      "total_absences",
+      "jours_payes",
+      "montant_mensuel",
+      "valeur_jour",
+      "brut_rendement",
+      "cnas",
+      "montant_imposable",
+      "irg",
+      "net_rendement",
+      "statut",
+      "created_at"
+    ]
+  },
+  "missions": {
+    "count": 5,
+    "columns": [
+      "id",
+      "employee_id",
+      "ref_num",
+      "institution",
+      "service",
+      "subject",
+      "destination",
+      "transport",
+      "start_date",
+      "end_date",
+      "zone",
+      "wilaya",
+      "km_distance",
+      "status",
+      "estimated_repas",
+      "estimated_hotel",
+      "estimated_total",
+      "actual_repas_count",
+      "actual_hotel_nights",
+      "actual_total",
+      "signature_url",
+      "created_at",
+      "categorie",
+      "last_updated_at"
+    ]
+  },
+  "virements": {
+    "count": 0,
+    "columns": [
+      "id",
+      "type",
+      "amount",
+      "beneficiary",
+      "bank_account",
+      "status",
+      "created_at",
+      "validated_at",
+      "reference"
+    ]
+  },
+  "employee_documents": {
+    "count": 0,
+    "columns": [
+      "id",
+      "employee_id",
+      "title",
+      "type",
+      "date_added",
+      "file_data",
+      "created_at"
+    ]
+  },
+  "employee_requests": {
+    "count": 0,
+    "columns": [
+      "id",
+      "employee_id",
+      "type",
+      "subject",
+      "message",
+      "status",
+      "rh_response",
+      "created_at"
+    ]
+  },
+  "rapports_paie": {
+    "count": 4,
+    "columns": [
+      "id",
+      "mois",
+      "annee",
+      "type_rapport",
+      "montant_total",
+      "nombre_agents",
+      "statut",
+      "genere_par",
+      "verifie_par",
+      "date_generation",
+      "date_verification",
+      "observations"
+    ]
+  },
+  "avis_virement": {
+    "count": 0,
+    "columns": [
+      "id",
+      "rapport_id",
+      "mois",
+      "annee",
+      "ordonnateur_nom",
+      "ordonnateur_adresse",
+      "rib_debiteur",
+      "beneficiaire_type",
+      "beneficiaire_cf",
+      "beneficiaire_nom",
+      "beneficiaire_adresse",
+      "beneficiaire_rib",
+      "montant_chiffres",
+      "montant_lettres",
+      "libelle_operation",
+      "statut",
+      "genere_par",
+      "date_generation",
+      "date_envoi",
+      "pdf_path"
+    ]
+  },
+  "beneficiaires_fixes": {
+    "count": 4,
+    "columns": [
+      "id",
+      "type",
+      "nom_ar",
+      "nom_fr",
+      "adresse",
+      "cf",
+      "rib"
+    ]
+  },
+  "rendements": {
+    "count": 1526,
+    "columns": [
+      "id",
+      "employee_id",
+      "trimestre",
+      "annee",
+      "folio",
+      "statut",
+      "first_name",
+      "last_name",
+      "matricule",
+      "grade",
+      "category",
+      "echelon",
+      "montant_mensuel",
+      "valeur_jour",
+      "total_absences",
+      "absences_mois1",
+      "absences_mois2",
+      "absences_mois3",
+      "brut_rendement",
+      "cnas",
+      "irg",
+      "net_rendement"
+    ]
+  },
+  "indemnities": {
+    "count": 0,
+    "columns": [
+      "id",
+      "employee_id",
+      "name",
+      "code",
+      "type",
+      "value",
+      "is_active"
+    ]
+  },
+  "pointages": {
+    "count": 0,
+    "columns": [
+      "id",
+      "employee_id",
+      "date",
+      "status",
+      "type",
+      "absence_type",
+      "has_justif",
+      "observation",
+      "validated_by",
+      "validated_by_name",
+      "created_at"
+    ]
+  },
+  "ordres_mission": {
+    "count": 1,
+    "columns": [
+      "id",
+      "numero",
+      "employee_id",
+      "objet",
+      "destination",
+      "zone",
+      "date_depart",
+      "date_retour",
+      "nb_jours",
+      "nb_nuits",
+      "indemnite_repas_jour",
+      "indemnite_hebergement_nuit",
+      "total_repas",
+      "total_hebergement",
+      "total_general",
+      "statut",
+      "created_by",
+      "validated_by",
+      "rejected_by",
+      "rejection_reason",
+      "created_at",
+      "updated_at"
+    ]
+  },
+  "budget_tresorerie": {
+    "count": 0,
+    "columns": [
+      "id",
+      "annee",
+      "budget_total",
+      "budget_salaires",
+      "budget_missions",
+      "budget_autres",
+      "created_by",
+      "created_at"
+    ]
+  },
+  "journal_tresorerie": {
+    "count": 1,
+    "columns": [
+      "id",
+      "date",
+      "operation",
+      "categorie",
+      "montant",
+      "solde_apres",
+      "reference_id",
+      "reference_type",
+      "created_by",
+      "created_at",
+      "type"
+    ]
+  },
+  "notifications": {
+    "count": 28,
+    "columns": [
+      "id",
+      "user_id",
+      "type",
+      "title",
+      "message",
+      "status",
+      "created_at"
+    ]
+  }
+}

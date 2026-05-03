@@ -1,0 +1,13 @@
+import sqlite3 from 'sqlite3';
+import { open } from 'sqlite';
+const db = await open({ filename: 'erp-dz.db', driver: sqlite3.Database });
+const p = await db.all('PRAGMA table_info(payroll)');
+const e = await db.all('PRAGMA table_info(employees)');
+console.log('PAYROLL cols:', JSON.stringify(p.map(c=>c.name)));
+console.log('EMPLOYEES cols:', JSON.stringify(e.map(c=>c.name)));
+const s = await db.all('SELECT * FROM employees LIMIT 3');
+console.log('EMP SAMPLE:', JSON.stringify(s));
+const cnt = await db.get('SELECT COUNT(*) as n FROM payroll');
+console.log('PAYROLL COUNT:', JSON.stringify(cnt));
+const payrollSample = await db.all('SELECT * FROM payroll LIMIT 3');
+console.log('PAYROLL SAMPLE:', JSON.stringify(payrollSample));
