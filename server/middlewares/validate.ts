@@ -25,7 +25,7 @@ export const Schemas = {
   auth: {
     login: z.object({
       username: z.string().optional(),
-      password: z.string().min(4),
+      password: z.string().optional(),
       nom: z.string().optional(),
       prenom: z.string().optional()
     })

@@ -104,15 +104,15 @@ export default function MonEspace({ user }: { user: any }) {
   const fetchDocuments = async () => {
     try {
       const res = await axios.get(`${API}/me/documents`, { headers: hdrs() });
-      setDocs(res.data);
-    } catch(e) { console.error(e); }
+      setDocs(Array.isArray(res.data) ? res.data : []);
+    } catch(e) { console.error(e); setDocs([]); }
   };
 
   const fetchRequests = async () => {
     try {
       const res = await axios.get(`${API}/me/requests`, { headers: hdrs() });
-      setRequests(res.data);
-    } catch(e) { console.error(e); }
+      setRequests(Array.isArray(res.data) ? res.data : []);
+    } catch(e) { console.error(e); setRequests([]); }
   };
 
   const fetchUnjustifiedAbsences = async (empId: number) => {
@@ -731,7 +731,7 @@ export default function MonEspace({ user }: { user: any }) {
                             <div className="w-12 h-12 bg-[#0a5c45]/10 rounded-2xl flex items-center justify-center text-[#0a5c45] group-hover:bg-[#0a5c45] group-hover:text-white transition-all"><Folder size={24}/></div>
                             <div>
                               <p className="font-black text-slate-900 transition-colors uppercase tracking-tight">{doc.title}</p>
-                              <p className="text-[10px] uppercase font-black text-slate-400 mt-1">{doc.type} • Ajouté le {new Date(doc.date_added).toLocaleDateString('fr-FR')}</p>
+                              <p className="text-[10px] uppercase font-black text-slate-400 mt-1">{doc.type} • Ajouté le {doc.date_added ? new Date(doc.date_added).toLocaleDateString('fr-FR') : 'Date inconnue'}</p>
                             </div>
                           </div>
                           {doc.file_data ? (
@@ -860,7 +860,7 @@ export default function MonEspace({ user }: { user: any }) {
                             </div>
                           )}
                           <div className="mt-6 pt-4 border-t border-slate-50 text-[9px] font-bold text-slate-400 uppercase tracking-widest">
-                            Envoyé le {new Date(req.created_at).toLocaleDateString('fr-FR')}
+                            Envoyé le {req.created_at ? new Date(req.created_at).toLocaleDateString('fr-FR') : 'Date inconnue'}
                           </div>
                         </div>
                       ))

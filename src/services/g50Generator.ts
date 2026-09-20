@@ -10,6 +10,10 @@ import axios from 'axios';
  * Inclut la synchronisation comptable automatique après génération
  */
 export const generateG50PDF = async (data: any, company: any) => {
+  if (!data) {
+    alert("Aucune donnée G50 disponible pour la période sélectionnée. Veuillez vérifier le calcul des paies.");
+    return false;
+  }
   const container = document.createElement('div');
   container.style.opacity = '0';
   container.style.position = 'absolute';

@@ -12,10 +12,11 @@ const TEST_ACCOUNTS = [
   { role: 'Trésorier',   username: 'tresorier@lawnova.dz', password: 'Tresorier@2026',  color: 'bg-emerald-600', mode: 'admin', key: 'Trésorier' },
   { role: 'Auditeur',    username: 'auditeur@lawnova.dz',  password: 'Auditeur@2026',   color: 'bg-orange-600', mode: 'admin', key: 'Auditeur' },
   { role: 'Inspecteur',  username: 'inspecteur@lawnova.dz',password: 'Inspecteur@2026', color: 'bg-gray-600',   mode: 'admin', key: 'Inspecteur' },
-  { role: 'Salarié',    nom: 'SALARIÉ', prenom: 'GÉNÉRIQUE', password: 'NOM@2026',    color: 'bg-green-500', mode: 'salarie', key: 'Salarié' },
+  { role: 'Salarié',    nom: 'Boudiaf', prenom: 'Mohamed', password: 'BOUDIAF@2026',    color: 'bg-green-500', mode: 'salarie', key: 'Salarié' },
 ];
 
 export default function Login({ setUser }: { setUser: (u: any) => void }) {
+  const isDemoMode = ((import.meta as any).env?.VITE_DEMO_MODE === 'true');
   const [mode, setMode] = useState<'admin' | 'salarie'>('admin');
   const [username, setUsername] = useState('');
   const [nom, setNom] = useState('');
@@ -32,8 +33,8 @@ export default function Login({ setUser }: { setUser: (u: any) => void }) {
     setError('');
     try {
       const payload = mode === 'admin' 
-        ? { username, password } 
-        : { nom, prenom, password };
+        ? (isDemoMode ? { username } : { username, password })
+        : (isDemoMode ? { nom, prenom } : { nom, prenom, password });
         
       const { data } = await axios.post('/api/auth/login', payload);
       localStorage.setItem('token', data.token);
@@ -45,15 +46,33 @@ export default function Login({ setUser }: { setUser: (u: any) => void }) {
     } finally { setLoading(false); }
   };
 
-  const quickLogin = (acc: any) => {
+  const quickLogin = async (acc: any) => {
     setMode(acc.mode);
+    let payload: any = {};
     if (acc.mode === 'admin') {
       setUsername(acc.username);
+      payload = { username: acc.username };
     } else {
       setNom(acc.nom);
       setPrenom(acc.prenom);
+      payload = { nom: acc.nom, prenom: acc.prenom };
     }
-    setPassword(acc.password);
+
+    if (isDemoMode) {
+      setLoading(true);
+      setError('');
+      try {
+        const { data } = await axios.post('/api/auth/login', payload);
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify(data.user));
+        setUser(data.user);
+        navigate('/');
+      } catch (err: any) {
+        setError(err.response?.data?.error || t('common.failed_connection'));
+      } finally { setLoading(false); }
+    } else {
+      setPassword(acc.password);
+    }
   };
 
   return (
@@ -119,26 +138,34 @@ export default function Login({ setUser }: { setUser: (u: any) => void }) {
               <div className="grid grid-cols-2 gap-4 animate-in slide-in-from-right-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-tighter">{t('common.your_last_name') || 'Votre NOM'}</label>
-                  <input type="text" value={nom} onChange={e => setNom(e.target.value)} className="block w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0a5c45] focus:border-transparent outline-none font-bold placeholder:italic" placeholder={t('common.last_name_placeholder') || "Ex: BOUGRINE"} required={mode === 'salarie'} />
+                  <input type="text" value={nom} onChange={e => setNom(e.target.value)} className="block w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0a5c45] focus:border-transparent outline-none font-bold placeholder:italic" placeholder={t('common.last_name_placeholder') || "Ex: NOM"} required={mode === 'salarie'} />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-tighter">{t('common.your_first_name') || 'Votre PRÉNOM'}</label>
-                  <input type="text" value={prenom} onChange={e => setPrenom(e.target.value)} className="block w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0a5c45] focus:border-transparent outline-none font-bold placeholder:italic" placeholder={t('common.first_name_placeholder') || "Ex: Lotfi"} required={mode === 'salarie'} />
+                  <input type="text" value={prenom} onChange={e => setPrenom(e.target.value)} className="block w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0a5c45] focus:border-transparent outline-none font-bold placeholder:italic" placeholder={t('common.first_name_placeholder') || "Ex: Prénom"} required={mode === 'salarie'} />
                 </div>
               </div>
             )}
             
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase">{t('common.password')}</label>
-              <div className="relative">
-                <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-                <input type="password" value={password} onChange={e => setPassword(e.target.value)} className="block w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0a5c45] focus:border-transparent outline-none font-bold" placeholder="••••••••••" required />
+            {!isDemoMode && (
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase">{t('common.password')}</label>
+                <div className="relative">
+                  <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <input type="password" value={password} onChange={e => setPassword(e.target.value)} className="block w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0a5c45] focus:border-transparent outline-none font-bold" placeholder="••••••••••••" required={!isDemoMode} />
+                </div>
+                <p className="mt-1.5 text-[9px] text-slate-400 font-bold italic">💡 {t('common.default_pass_hint') || 'Par défaut: VOTRENOM@2026 (en majuscules)'}</p>
               </div>
-              <p className="mt-1.5 text-[9px] text-slate-400 font-bold italic">💡 {t('common.default_pass_hint') || 'Par défaut: VOTRENOM@2026 (en majuscules)'}</p>
-            </div>
+            )}
             
             <button type="submit" disabled={loading} className="w-full bg-[#0a5c45] text-white font-black py-4 rounded-xl shadow-lg shadow-[#0a5c45]/20 hover:bg-[#084836] transition-all flex items-center justify-center gap-2">
-              {loading ? <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div> : <><ShieldCheck size={18} /> {t('common.login_btn')}</>}
+              {loading ? (
+                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+              ) : (
+                <>
+                  <ShieldCheck size={18} /> {isDemoMode ? "Entrer dans l'espace démo" : t('common.login_btn')}
+                </>
+              )}
             </button>
             <div style={{
               marginTop: "28px",

@@ -24,3 +24,14 @@ dist-ssr
 *.sw?
 
 # Environment Variables
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+scratch/
+uploads/
+tmp/
+presentation.html
+

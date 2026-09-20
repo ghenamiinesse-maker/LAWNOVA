@@ -126,8 +126,8 @@ const OnboardingWizard: React.FC = () => {
             {currentStep === 1 && (
               <>
                 <SectionHeader icon={<User size={18}/>} title="Identité de l'Agent" />
-                <Input label="NOM" value={formData.lastName} onChange={v => setFormData({...formData, lastName: v})} placeholder="Ex: BOUGRINE" />
-                <Input label="PRÉNOM" value={formData.firstName} onChange={v => setFormData({...formData, firstName: v})} placeholder="Ex: Lotfi" />
+                <Input label="NOM" value={formData.lastName} onChange={v => setFormData({...formData, lastName: v})} placeholder="Ex: NOM" />
+                <Input label="PRÉNOM" value={formData.firstName} onChange={v => setFormData({...formData, firstName: v})} placeholder="Ex: Prénom" />
                 <Input label="NIF (Numéro Identification Fiscale)" value={formData.nif} onChange={v => setFormData({...formData, nif: v})} />
                 <Input label="N° SÉCURITÉ SOCIALE" value={formData.numSS} onChange={v => setFormData({...formData, numSS: v})} />
                 
@@ -157,7 +157,7 @@ const OnboardingWizard: React.FC = () => {
                 </div>
 
                 <div className="md:col-span-2"><SectionHeader icon={<Shield size={18}/>} title="Accès Système" /></div>
-                <Input label="EMAIL PROFESSIONNEL" value={formData.emailPro} onChange={v => setFormData({...formData, emailPro: v})} placeholder="l.bougrine@lawnova.dz" />
+                <Input label="EMAIL PROFESSIONNEL" value={formData.emailPro} onChange={v => setFormData({...formData, emailPro: v})} placeholder="prenom.nom@lawnova.dz" />
                 <Select label="RÔLE APPLICATIF" value={formData.role} options={['Admin', 'RH', 'Comptable', 'Salarié']} onChange={v => setFormData({...formData, role: v})} />
               </>
             )}

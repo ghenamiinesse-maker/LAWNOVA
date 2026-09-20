@@ -43,6 +43,7 @@ app.use('/api/missions', missionRoutes);
 app.use('/api/absences', absenceRoutes);
 app.use('/api/settings', settingRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api', adminRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/pointages-manuels', biometricRoutes);
 app.use('/api/me', meRoutes);
@@ -137,6 +138,11 @@ async function start() {
         categorie TEXT, montant REAL, reference_id INTEGER, reference_type TEXT,
         created_by INTEGER, status TEXT DEFAULT 'CONFIRMÉ',
         FOREIGN KEY(created_by) REFERENCES users(id)
+      );
+      CREATE TABLE IF NOT EXISTS synced_documents (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        type TEXT, month INTEGER, year INTEGER, label TEXT, amount REAL, source_link TEXT,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
       );
       CREATE TABLE IF NOT EXISTS payroll (
         id INTEGER PRIMARY KEY AUTOINCREMENT,

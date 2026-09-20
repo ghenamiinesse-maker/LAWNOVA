@@ -183,7 +183,11 @@ const DeclarationsPage: React.FC = () => {
                 <div className="flex flex-col md:flex-row items-center gap-6 pt-6">
                   <button 
                     onClick={async () => {
-                      const success = await generateG50PDF(g50Current, companySettings);
+    if (!g50Current) {
+      alert("Chargement ou calcul du G50 en cours... Si le problème persiste, vérifiez qu'une paie est calculée.");
+      return;
+    }
+    const success = await generateG50PDF(g50Current, companySettings);
                       if (success) {
                         const history = await g50Service.getG50History();
                         setG50History(history);

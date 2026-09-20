@@ -7,6 +7,123 @@ import { getDb } from '../config/database.js';
  */
 export const AdminController = {
   /**
+   * GET /api/g50/aggregation/:year/:month
+   */
+  async getG50(req: any, res: Response) {
+    const { year, month } = req.params;
+    try {
+      const db = getDb();
+      let y = parseInt(year, 10);
+      let m = parseInt(month, 10);
+      if (isNaN(y) || isNaN(m)) {
+        return res.status(400).json({ error: "Période invalide." });
+      }
+
+      let row = await db.get(`
+        SELECT 
+          COUNT(DISTINCT employee_id) as nombreEmployes,
+          COALESCE(SUM(gross_salary), 0) as totalBrut,
+          COALESCE(SUM(irg), 0) as totalIRG,
+          COALESCE(SUM(cnas), 0) as totalCNAS_9,
+          COALESCE(SUM(employer_cnas), 0) as totalCNAS_25
+        FROM payroll
+        WHERE CAST(year AS INTEGER) = ? AND CAST(month AS INTEGER) = ?
+      `, y, m);
+
+      if (!row || row.nombreEmployes === 0) {
+        const fallbackRow = await db.get(`
+          SELECT 
+            month, year,
+            COUNT(DISTINCT employee_id) as nombreEmployes,
+            COALESCE(SUM(gross_salary), 0) as totalBrut,
+            COALESCE(SUM(irg), 0) as totalIRG,
+            COALESCE(SUM(cnas), 0) as totalCNAS_9,
+            COALESCE(SUM(employer_cnas), 0) as totalCNAS_25
+          FROM payroll
+          WHERE CAST(year AS INTEGER) = ?
+          GROUP BY month, year
+          ORDER BY month DESC
+          LIMIT 1
+        `, y);
+
+        if (fallbackRow && fallbackRow.nombreEmployes > 0) {
+          row = fallbackRow;
+          m = fallbackRow.month;
+          y = fallbackRow.year;
+        }
+      }
+
+      res.json({
+        mois: m,
+        annee: y,
+        nombreEmployes: row?.nombreEmployes || 0,
+        totalBrut: row?.totalBrut || 0,
+        totalIRG: row?.totalIRG || 0,
+        totalCNAS_9: row?.totalCNAS_9 || 0,
+        totalCNAS_25: row?.totalCNAS_25 || 0,
+        versementTotal: row?.totalIRG || 0
+      });
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  },
+
+  /**
+   * GET /api/das/monthly-aggregation/:year
+   */
+  async getDASMonthly(req: any, res: Response) {
+    const { year } = req.params;
+    try {
+      const db = getDb();
+      const y = parseInt(year, 10);
+      const rows = await db.all(`
+        SELECT month, 
+               COUNT(DISTINCT employee_id) as nombreEmployes,
+               COALESCE(SUM(gross_salary), 0) as totalBrut,
+               COALESCE(SUM(irg), 0) as totalIRG,
+               COALESCE(SUM(cnas), 0) as totalCNAS_9
+        FROM payroll
+        WHERE CAST(year AS INTEGER) = ?
+        GROUP BY month
+        ORDER BY month ASC
+      `, y);
+      res.json(rows);
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  },
+
+  /**
+   * GET /api/accounting/synced-docs
+   */
+  async getSyncedDocs(req: any, res: Response) {
+    try {
+      const db = getDb();
+      const rows = await db.all('SELECT * FROM synced_documents ORDER BY created_at DESC');
+      res.json(rows);
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  },
+
+  /**
+   * POST /api/accounting/sync
+   */
+  async syncAccounting(req: any, res: Response) {
+    const { type, month, year, amount, label, source_link } = req.body;
+    try {
+      const db = getDb();
+      await db.run(
+        'INSERT INTO synced_documents (type, month, year, label, amount, source_link) VALUES (?, ?, ?, ?, ?, ?)',
+        type, month, year, label, amount, source_link
+      );
+      res.json({ success: true });
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  },
+
+  /**
    * GET /api/das/aggregation/:year
    */
   async getDAS(req: any, res: Response) {

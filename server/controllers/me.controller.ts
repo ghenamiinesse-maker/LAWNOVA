@@ -73,11 +73,10 @@ export const MeController = {
   async getDocuments(req: any, res: Response) {
     const db = getDb();
     try {
-      // Note: On suppose une table documents ou folders liée à l'employé
-      const rows = await db.all('SELECT * FROM documents WHERE employee_id = ? ORDER BY date_added DESC', req.user.id);
+      const rows = await db.all('SELECT * FROM documents WHERE employee_id = ? ORDER BY date_added DESC', req.user.id).catch(() => []);
       res.json(rows);
     } catch (error: any) {
-      res.status(500).json({ error: error.message });
+      res.json([]);
     }
   },
 
@@ -88,7 +87,16 @@ export const MeController = {
     const db = getDb();
     try {
       const rows = await db.all('SELECT * FROM notifications WHERE user_id = ? ORDER BY created_at DESC', req.user.id);
-      res.json(rows);
+      const mapped = rows.map((r: any) => ({
+        id: r.id,
+        type: r.type,
+        subject: r.title,
+        message: r.message,
+        status: r.status === 'unread' ? 'En attente' : 'Traité',
+        rh_response: r.status !== 'unread' ? 'Votre demande a été traitée par les RH.' : null,
+        created_at: r.created_at
+      }));
+      res.json(mapped);
     } catch (error: any) {
       res.status(500).json({ error: error.message });
     }

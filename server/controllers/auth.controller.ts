@@ -18,38 +18,57 @@ export const AuthController = {
     const db = getDb();
 
     try {
-      // ── Authentification Salarié ─────────────────────────────────────────
+      // ════════ Authentification Salarié ════════
       if (nom && prenom) {
-        const emp = await db.get(
+        let emp = await db.get(
           'SELECT * FROM employees WHERE last_name COLLATE NOCASE = ? LIMIT 1',
           nom
         );
-        if (emp && password === `${nom.toUpperCase()}@2026`) {
-          const token = jwt.sign(
-            { id: emp.id, username: `${prenom}.${nom}`, role: 'Salarié' },
-            config.jwtSecret,
-            { expiresIn: '8h' }
-          );
-          return res.json({
-            token,
-            user: { id: emp.id, username: `${prenom}.${nom}`, role: 'Salarié', full_name: `${emp.last_name} ${emp.first_name}` }
-          });
+        if (!emp && config.demoMode) {
+          emp = await db.get('SELECT * FROM employees LIMIT 1');
+        }
+
+        if (emp) {
+          if (config.demoMode || password === `${nom.toUpperCase()}@2026`) {
+            const token = jwt.sign(
+              { id: emp.id, username: `${prenom}.${nom}`, role: 'Salarié' },
+              config.jwtSecret,
+              { expiresIn: '8h' }
+            );
+            return res.json({
+              token,
+              user: { id: emp.id, username: `${prenom}.${nom}`, role: 'Salarié', full_name: `${emp.last_name} ${emp.first_name}` }
+            });
+          }
         }
         return res.status(401).json({ error: 'Identifiants incorrects pour le profil Salarié' });
       }
 
-      // ── Authentification Administrateur ───────────────────────────────────
-      if (!username || !password) {
-        return res.status(400).json({ error: 'Nom d\'utilisateur et mot de passe requis.' });
+      // ════════ Authentification Administrateur & Rôles ════════
+      if (!config.demoMode && (!username || !password)) {
+        return res.status(400).json({ error: "Nom d'utilisateur et mot de passe requis." });
       }
 
-      const user = await db.get('SELECT * FROM users WHERE username = ? AND is_active = 1', username);
+      if (!username) {
+        return res.status(400).json({ error: "Nom d'utilisateur requis." });
+      }
+
+      let user = await db.get('SELECT * FROM users WHERE username = ? AND is_active = 1', username);
+      if (!user && config.demoMode) {
+        user = await db.get('SELECT * FROM users WHERE role COLLATE NOCASE = ? AND is_active = 1 LIMIT 1', username);
+        if (!user) {
+          user = await db.get('SELECT * FROM users WHERE username LIKE ? AND is_active = 1 LIMIT 1', `${username}%`);
+        }
+      }
+
       if (!user) return res.status(401).json({ error: 'Identifiants incorrects' });
 
-      const validPassword = await bcrypt.compare(password, user.password);
-      if (!validPassword) {
-        await AuditService.log(user.id, 'LOGIN_FAILED', `username=${username}`);
-        return res.status(401).json({ error: 'Identifiants incorrects' });
+      if (!config.demoMode) {
+        const validPassword = await bcrypt.compare(password, user.password);
+        if (!validPassword) {
+          await AuditService.log(user.id, 'LOGIN_FAILED', `username=${username}`);
+          return res.status(401).json({ error: 'Identifiants incorrects' });
+        }
       }
 
       const token = jwt.sign(

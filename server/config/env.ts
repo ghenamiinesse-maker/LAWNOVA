@@ -47,6 +47,7 @@ export const config = {
   // Comportements
   isProduction: process.env.NODE_ENV === 'production',
   isDevelopment: process.env.NODE_ENV !== 'production',
+  get demoMode() { return process.env.DEMO_MODE === 'true'; },
 } as const;
 
 export type Config = typeof config;

@@ -45,9 +45,10 @@ export const globalLimiter = rateLimit({
 export const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 5,
-  skipSuccessfulRequests: true,        // Ne compte que les échecs
+  skipSuccessfulRequests: true,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Trop de tentatives de connexion. Réessayez dans 15 minutes.' },
-  keyGenerator: (req) => req.ip + ':auth',
+  skip: (req) => config.demoMode || req.method === 'OPTIONS',
+  validate: { xForwardedForHeader: false, default: false }
 });
